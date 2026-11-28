@@ -2,9 +2,10 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import cookie from '@fastify/cookie';
 import formbody from '@fastify/formbody';
 import { config } from './config.js';
+import { registerSession } from './auth/session.js';
+import { registerAuthRoutes } from './web/auth-routes.js';
 
-// Monta a instância Fastify com os plugins base. As rotas de cada feature são
-// registradas pelas waves seguintes (web, API de parceiros, etc.).
+// Monta a instância Fastify com os plugins base e registra as rotas de cada feature.
 export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
     logger: process.env.NODE_ENV === 'test' ? false : { level: 'info' },
@@ -14,6 +15,10 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(formbody);
 
   app.get('/health', async () => ({ status: 'ok' }));
+
+  // F02 — Contas & Sessão
+  registerSession(app);
+  registerAuthRoutes(app);
 
   return app;
 }

@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { registerSession } from './auth/session.js';
 import { registerAuthRoutes } from './web/auth-routes.js';
 import { registerOrganizerRoutes } from './web/organizer-routes.js';
+import { registerVitrineRoutes } from './web/vitrine-routes.js';
 import { registerPartnerApi } from './web/partner-api.js';
 
 // Monta a instância Fastify com os plugins base e registra as rotas de cada feature.
@@ -24,6 +25,9 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   // F03 — Eventos, Compra-core & Cancelamento (área do organizador)
   registerOrganizerRoutes(app);
+
+  // F04 — Vitrine & Compra (participante)
+  registerVitrineRoutes(app);
 
   // F05 — API de Parceiros
   registerPartnerApi(app);

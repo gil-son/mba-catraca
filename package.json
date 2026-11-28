@@ -14,7 +14,7 @@
     "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "NODE_ENV=test CATRACA_GATEWAY_FAST=1 node --import tsx --test tests/**/*.test.ts",
-    "gates": "npm run typecheck && npm run migrate && npm run test"
+    "gates": "npm run typecheck && npm run migrate && npm run seed && npm run test"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.2",

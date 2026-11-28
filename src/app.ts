@@ -4,6 +4,7 @@ import formbody from '@fastify/formbody';
 import { config } from './config.js';
 import { registerSession } from './auth/session.js';
 import { registerAuthRoutes } from './web/auth-routes.js';
+import { registerOrganizerRoutes } from './web/organizer-routes.js';
 
 // Monta a instância Fastify com os plugins base e registra as rotas de cada feature.
 export async function buildApp(): Promise<FastifyInstance> {
@@ -19,6 +20,9 @@ export async function buildApp(): Promise<FastifyInstance> {
   // F02 — Contas & Sessão
   registerSession(app);
   registerAuthRoutes(app);
+
+  // F03 — Eventos, Compra-core & Cancelamento (área do organizador)
+  registerOrganizerRoutes(app);
 
   return app;
 }

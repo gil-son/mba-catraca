@@ -1,9 +1,13 @@
 import { buildApp } from './app.js';
 import { config } from './config.js';
 import { pool } from './db/pool.js';
+import { recoverPendingTickets } from './domain/purchases.js';
 
 async function main(): Promise<void> {
   const app = await buildApp();
+
+  // Reagenda o gateway para ingressos pendentes que sobraram de um processo anterior.
+  await recoverPendingTickets().catch((err) => console.error('recovery falhou', err));
 
   try {
     await app.listen({ port: config.port, host: '0.0.0.0' });

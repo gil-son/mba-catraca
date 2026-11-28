@@ -9,9 +9,9 @@
     { "wave": 5, "features": ["F06"] }
   ],
   "features": {
-    "F01": { "name": "Fundação & Infra", "status": "in_progress", "latestReport": null },
-    "F02": { "name": "Contas & Sessão", "status": "planned", "latestReport": null },
-    "F03": { "name": "Eventos, Compra-core & Cancelamento", "status": "planned", "latestReport": null },
+    "F01": { "name": "Fundação & Infra", "status": "done", "latestReport": "features/F01-fundacao/reports/report-2026-11-28.md" },
+    "F02": { "name": "Contas & Sessão", "status": "implemented", "latestReport": null },
+    "F03": { "name": "Eventos, Compra-core & Cancelamento", "status": "implemented", "latestReport": null },
     "F04": { "name": "Vitrine & Compra (participante)", "status": "planned", "latestReport": null },
     "F05": { "name": "API de Parceiros", "status": "planned", "latestReport": null },
     "F06": { "name": "Check-in & Painel", "status": "planned", "latestReport": null }

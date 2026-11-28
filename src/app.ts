@@ -7,6 +7,7 @@ import { registerAuthRoutes } from './web/auth-routes.js';
 import { registerOrganizerRoutes } from './web/organizer-routes.js';
 import { registerVitrineRoutes } from './web/vitrine-routes.js';
 import { registerPartnerApi } from './web/partner-api.js';
+import { registerCheckinPanel } from './web/checkin-panel.js';
 
 // Monta a instância Fastify com os plugins base e registra as rotas de cada feature.
 export async function buildApp(): Promise<FastifyInstance> {
@@ -31,6 +32,9 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   // F05 — API de Parceiros
   registerPartnerApi(app);
+
+  // F06 — Check-in & Painel (adiciona painel/check-in à página de gestão)
+  registerCheckinPanel(app);
 
   return app;
 }

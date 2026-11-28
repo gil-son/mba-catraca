@@ -14,6 +14,6 @@
     "F03": { "name": "Eventos, Compra-core & Cancelamento", "status": "done", "latestReport": "features/F03-eventos/reports/report-2026-11-28.md" },
     "F04": { "name": "Vitrine & Compra (participante)", "status": "done", "latestReport": "features/F04-vitrine/reports/report-2026-11-28.md" },
     "F05": { "name": "API de Parceiros", "status": "done", "latestReport": "features/F05-api-parceiros/reports/report-2026-11-28.md" },
-    "F06": { "name": "Check-in & Painel", "status": "implemented", "latestReport": null }
+    "F06": { "name": "Check-in & Painel", "status": "done", "latestReport": "features/F06-checkin-painel/reports/report-2026-11-28.md" }
   }
 }
